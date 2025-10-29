@@ -1,5 +1,8 @@
 let gridContainer = document.querySelector(".gridContainer");
 
+buildGrid(50);
+fillPixels();
+
 function buildGrid(size) {
 
     for (let i = 0; i < size; i++){
@@ -16,4 +19,12 @@ function buildGrid(size) {
 
 }
 
-buildGrid(50);
+function fillPixels() {
+    let gridPixels = document.querySelectorAll(".gridBoxes");
+
+    gridPixels.forEach(pixel => {
+        pixel.addEventListener("mouseenter", () => {
+            pixel.style.backgroundColor = "black";
+        })
+    })
+}
